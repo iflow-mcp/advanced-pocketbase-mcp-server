@@ -9,6 +9,8 @@
  * - Follows the exact patterns from Context7 documentation
  */
 import { Agent } from "agents";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
 interface Env {
     POCKETBASE_URL?: string;
     POCKETBASE_ADMIN_EMAIL?: string;
@@ -27,27 +29,27 @@ interface State {
     lastActivityTime: number;
 }
 /** Collection name schema */
-export declare const CollectionNameSchema: any;
+export declare const CollectionNameSchema: z.ZodString;
 /** Record ID schema */
-export declare const RecordIdSchema: any;
+export declare const RecordIdSchema: z.ZodString;
 /** Record data schema */
-export declare const RecordDataSchema: any;
+export declare const RecordDataSchema: z.ZodRecord<z.ZodString, z.ZodUnknown>;
 /** Query filter schema */
-export declare const QueryFilterSchema: any;
+export declare const QueryFilterSchema: z.ZodOptional<z.ZodString>;
 /** Sort criteria schema */
-export declare const SortCriteriaSchema: any;
+export declare const SortCriteriaSchema: z.ZodOptional<z.ZodString>;
 /** Page number schema */
-export declare const PageNumberSchema: any;
+export declare const PageNumberSchema: z.ZodOptional<z.ZodNumber>;
 /** Records per page schema */
-export declare const PerPageSchema: any;
+export declare const PerPageSchema: z.ZodOptional<z.ZodNumber>;
 /** Email address schema */
-export declare const EmailAddressSchema: any;
+export declare const EmailAddressSchema: z.ZodString;
 /** Email template schema */
-export declare const EmailTemplateSchema: any;
+export declare const EmailTemplateSchema: z.ZodString;
 /** Stripe amount schema */
-export declare const StripeAmountSchema: any;
+export declare const StripeAmountSchema: z.ZodNumber;
 /** Currency code schema */
-export declare const CurrencyCodeSchema: any;
+export declare const CurrencyCodeSchema: z.ZodString;
 /**
  * PocketBase MCP Agent following Cloudflare best practices
  *
@@ -58,7 +60,7 @@ export declare const CurrencyCodeSchema: any;
  * - Efficient state management with Agent class
  */
 export declare class PocketBaseMCPAgentBestPractices extends Agent<Env, State> {
-    server: any;
+    server: McpServer;
     initialState: State;
     private pb?;
     private stripeService?;
